@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Dashboard | Admin Portal</title>
+    
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script>
+        const SUPABASE_URL = "https://vtazhexiqyhgzezavanr.supabase.co"
+        const SUPABASE_ANON_KEY = "sb_publishable_stT7w1vlGthMW3KeWrM_5A_q6FsIh0M"
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+    </script>
+</head>
+<body class="admin-dashboard-bg">
+
+    <div class="sidebar">
+        <div class="brand">
+            <div class="shield">🛡️</div>
+            <h3>AdminHQ</h3>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" onclick="switchTab('overview')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                Overview Analytics
+            </a>
+            <a href="#" onclick="switchTab('orders')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                Pending Orders
+            </a>
+            <a href="#" onclick="switchTab('pricing')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                Pricing & Controls
+            </a>
+            <a href="#" onclick="switchTab('afa')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m19 8 2 2-4 4"/></svg>
+                AFA Management
+            </a>
+            <a href="#" onclick="switchTab('manual')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Manual Funding
+            </a>
+            <a href="#" onclick="switchTab('support')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v5Z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg>
+                Support Tickets
+            </a>
+            <a href="#" onclick="switchTab('users')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                User Database
+            </a>
+            <a href="#" onclick="switchTab('api')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18v3c0 .6.4 1 1 1h4v-3h3v-3h2l1.4-1.4a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5"/></svg>
+                API & Alerts
+            </a>
+            <a href="#" onclick="switchTab('sms')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                SMS Broadcast
+            </a>
+            <a href="#" onclick="switchTab('profit')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Profit Calculator
+            </a>
+        </div>
+        <button class="logout-btn" onclick="adminLogout()">Sign Out</button>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="user-info">
+                <h1>Command Center</h1>
+                <p>Welcome back, Administrator.</p>
+            </div>
+            <button class="refresh-btn" onclick="hardRefresh()" style="background:#2563eb; color:white; border:none; padding:10px 20px;">Synchronize Database</button>
+        </header>
+
+        <!-- OVERVIEW ANALYTICS SECTION -->
+        <section id="tab-overview" class="dashboard-panel active">
+            <div class="panel-header">
+                <h2>Real-Time Metrics</h2>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">👤</div>
+                    <div class="stat-content">
+                        <p>Total Registered Users</p>
+                        <h3 id="metric-users">...</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">💳</div>
+                    <div class="stat-content">
+                        <p>Total Life Transactions</p>
+                        <h3 id="metric-tx">...</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">📈</div>
+                    <div class="stat-content">
+                        <p>Total Processing (Today)</p>
+                        <h3 id="metric-sales">...</h3>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">📦</div>
+                    <div class="stat-content">
+                        <p>Bundle Orders (Today)</p>
+                        <h3 id="metric-orders">...</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-header" style="margin-top: 40px;">
+                <h2>Recent Registrations</h2>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Joined Info</th>
+                        </tr>
+                    </thead>
+                    <tbody id="overviewRecentUsersBody">
+                        <tr><td colspan="4" class="state-msg">Loading recent recruits...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PENDING ORDERS SECTION -->
+        <section id="tab-orders" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>Awaiting Fulfillment</h2>
+                <button class="refresh-btn" onclick="loadOrders()">Refresh</button>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Phone</th>
+                            <th>Network</th>
+                            <th>Plan</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <tr><td colspan="6" class="state-msg">Loading pending orders...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MANUAL FUNDING SECTION -->
+        <section id="tab-manual" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>Manual Transfers to Approve</h2>
+                <button class="refresh-btn" onclick="loadManualFunding()">Refresh</button>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Tx ID / Ref</th>
+                            <th>User Email</th>
+                            <th>Amount (₵)</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manualTableBody">
+                        <tr><td colspan="5" class="state-msg">Loading manual funding...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SUPPORT TICKETS SECTION -->
+        <section id="tab-support" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>Active Support Tickets</h2>
+                <button class="refresh-btn" onclick="loadSupportTickets()">Refresh</button>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>User Phone</th>
+                            <th>Issue</th>
+                            <th>Screenshot</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="supportTableBody">
+                        <tr><td colspan="5" class="state-msg">Loading support tickets...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- USERS OVERVIEW SECTION -->
+        <section id="tab-users" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>User Database</h2>
+                <button class="refresh-btn" onclick="loadUsers()">Refresh</button>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Wallet Bal.</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="5" class="state-msg">Loading internal user database...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PRICING & GATEWAY CONTROLS SECTION -->
+        <section id="tab-pricing" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>Pricing & Gateway Controls</h2>
+                <button class="refresh-btn" onclick="loadPricingConfig()">Refresh Matrix</button>
+            </div>
+            <div id="pricingConfigBody">
+                <p>Loading database configurations...</p>
+            </div>
+        </section>
+
+        <!-- AFA MANAGEMENT SECTION -->
+        <section id="tab-afa" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>AFA Registrations</h2>
+                <button class="refresh-btn" onclick="loadAfa()">Refresh List</button>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>User Email</th>
+                            <th>Tier Request</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="afaTableBody">
+                        <tr><td colspan="6" class="state-msg">Loading AFA requests...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- API & ALERTS SECTION -->
+        <section id="tab-api" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>API Keys & System Notifications</h2>
+                <div style="display:flex; gap:10px;">
+                    <button class="refresh-btn" style="background:#10b981; border:none; color:white;">+ Broadcast Alert</button>
+                    <button class="refresh-btn" onclick="loadApiKeys()">Refresh Keys</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Merchant ID</th>
+                            <th>User Email</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="apiTableBody">
+                        <tr><td colspan="5" class="state-msg">Loading developer security keys...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SMS BROADCAST SECTION -->
+        <section id="tab-sms" class="dashboard-panel" style="padding:0;">
+            <iframe src="admin-sms.html" style="width:100%; height:calc(100vh - 80px); border:none;"></iframe>
+        </section>
+
+        <!-- PROFIT CALCULATOR SECTION -->
+        <section id="tab-profit" class="dashboard-panel">
+            <div class="panel-header">
+                <h2>Internal Profit Calculator</h2>
+                <button class="refresh-btn" onclick="loadProfitReport()">Refetch Margins</button>
+            </div>
+            <div class="table-container" style="padding: 24px;" id="profitCalcBody">
+                <p>Profit calculator engine loading...</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Image Modal for Support Screenshots -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>
